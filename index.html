@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>爱车畅 · 财务收支台账</title>
-  <meta name="description" content="爱车畅自助洗车项目（张、李）离线永久保存记账台账，锁定顶栏总览与记分牌滑轮数字动效，含2026-10-08已核定基数、真实头像、缩略图凭证与高清放大查看器。" />
+  <meta name="description" content="爱车畅自助洗车项目（张、李）离线永久保存记账台账，锁定顶栏总览与记分牌滑轮数字动效，按日期先后自动排序编号，真实头像、缩略图凭证与高清放大查看器。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232C2C2C'/%3E%3Crect x='7' y='8' width='18' height='16' rx='3' fill='none' stroke='%23F3D895' stroke-width='2'/%3E%3Cline x1='7' y1='13' x2='25' y2='13' stroke='%23F3D895' stroke-width='2'/%3E%3Ccircle cx='12' cy='18.5' r='1.6' fill='%23CFD6C4'/%3E%3Cline x1='16' y1='18.5' x2='21' y2='18.5' stroke='%23B4B7F7' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
     /* =====================================================================
@@ -1187,14 +1187,9 @@
       border-color: rgba(44, 44, 42, 0.20);
     }
 
-    .ledger-row.is-post {
-      background: #FFFEFA;
-      border-color: rgba(207, 214, 196, 0.9);
-    }
-
     @keyframes rowNewFlash {
       0% { background: #F3D895; }
-      100% { background: #FFFEFA; }
+      100% { background: var(--card); }
     }
 
     .ledger-row.is-just-saved {
@@ -1926,15 +1921,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           记账
         </button>
-        <button type="button" class="rail-btn" id="nav-post">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-          10.08后
-          <span class="rail-badge tabular" id="rail-post-badge">0</span>
-        </button>
-        <button type="button" class="rail-btn rail-btn-hide-mobile" id="nav-base">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-          已核定
-        </button>
         <button type="button" class="rail-btn" id="btn-open-sync">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           备份
@@ -1970,10 +1956,10 @@
         <header class="main-head">
           <div class="head-title">
             <h1>财务收支台账</h1>
-            <p id="header-subtitle">爱车畅自助洗车 · 截至 2026-10-08 已核定（共 48 笔），新增实时累加</p>
+            <p id="header-subtitle">爱车畅自助洗车 · 按日期先后自动排序编号</p>
           </div>
           <div class="head-right">
-            <span class="count-chip tabular" id="header-count-chip">共 48 笔 · 已核定 48</span>
+            <span class="count-chip tabular" id="header-count-chip">共 48 笔</span>
             <label class="search-pill" aria-label="搜索明细">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               <input id="filter-search" type="search" placeholder="搜索明细、日期、备注…" />
@@ -1994,8 +1980,8 @@
               <span class="odo-wrap kpi-amount-hero" id="kpi-total-amount" data-value="157,026.92" aria-label="¥157,026.92"></span>
             </div>
             <div class="kpi-foot tabular">
-              <span>核定 <span id="kpi-base-total">¥157,026.92</span></span>
-              <span class="kpi-foot-delta" id="kpi-post-total-pill">新增 +¥0.00</span>
+              <span>张 · 李 累计投入</span>
+              <span class="kpi-foot-delta" id="kpi-date-range">2026-07-30 ~ 2026-10-08</span>
             </div>
             <svg class="kpi-wave" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0,34 C40,14 68,40 112,24 C156,8 192,34 260,12" fill="none" stroke="rgba(44,44,42,0.18)" stroke-width="2" stroke-linecap="round"/>
@@ -2016,8 +2002,8 @@
               <span class="odo-wrap kpi-amount-sub" id="kpi-zhang-amount" data-value="96,659.40" aria-label="¥96,659.40"></span>
             </div>
             <div class="kpi-foot tabular">
-              <span>核定 <span id="kpi-base-zhang">¥96,659.40</span></span>
-              <span class="kpi-foot-delta" id="kpi-post-zhang-pill">+¥0.00</span>
+              <span id="kpi-zhang-count">累计出资 39 笔</span>
+              <span class="kpi-foot-delta" id="kpi-zhang-share-foot">占总投资 61.6%</span>
             </div>
             <svg class="kpi-wave" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0,32 C50,38 80,12 130,22 C180,32 206,10 240,14" fill="none" stroke="rgba(140,102,18,0.22)" stroke-width="2" stroke-linecap="round"/>
@@ -2038,8 +2024,8 @@
               <span class="odo-wrap kpi-amount-sub" id="kpi-li-amount" data-value="60,367.52" aria-label="¥60,367.52"></span>
             </div>
             <div class="kpi-foot tabular">
-              <span>核定 <span id="kpi-base-li">¥60,367.52</span></span>
-              <span class="kpi-foot-delta" id="kpi-post-li-pill">+¥0.00</span>
+              <span id="kpi-li-count">累计出资 10 笔</span>
+              <span class="kpi-foot-delta" id="kpi-li-share-foot">占总投资 38.4%</span>
             </div>
             <svg class="kpi-wave" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0,30 C44,18 90,38 140,22 C188,8 212,26 240,14" fill="none" stroke="rgba(54,58,138,0.22)" stroke-width="2" stroke-linecap="round"/>
@@ -2175,8 +2161,8 @@
         <input type="hidden" id="edit-id" />
         <div class="entry-row-1">
           <div class="seg-switch" id="edit-investor-track">
-            <button type="button" class="seg-btn" data-payer="李"><img data-avatar="li" alt="" />李</button>
             <button type="button" class="seg-btn" data-payer="张"><img data-avatar="zhang" alt="" />张</button>
+            <button type="button" class="seg-btn" data-payer="李"><img data-avatar="li" alt="" />李</button>
             <button type="button" class="seg-btn" data-payer="联合出资">
               <span class="dual-mini"><img data-avatar="li" alt="" /><img data-avatar="zhang" alt="" /></span>联合出资
             </button>
@@ -2427,10 +2413,32 @@
       }
 
       function resequence(records) {
-        const post = records.filter((r) => !r.isBaseline);
-        post.sort((a, b) => (a.date !== b.date ? a.date.localeCompare(b.date) : ((a.seq || 0) - (b.seq || 0))));
-        let n = 48;
-        for (const r of post) r.seq = ++n;
+        records.sort((a, b) => {
+          if (a.date !== b.date) return a.date.localeCompare(b.date);
+          const sa = Number.isFinite(a.seq) ? a.seq : Infinity;
+          const sb = Number.isFinite(b.seq) ? b.seq : Infinity;
+          if (sa !== sb) return sa - sb;
+          return String(a.id || '').localeCompare(String(b.id || ''));
+        });
+        for (let i = 0; i < records.length; i++) {
+          records[i].seq = i + 1;
+        }
+      }
+
+      function previewSeqForDate(records, dateStr) {
+        const d = (dateStr || '').trim() || getLocalToday();
+        let count = 0;
+        for (const r of records) {
+          if (r.date <= d) count++;
+        }
+        return count + 1;
+      }
+
+      function updateEntrySeqBadge() {
+        const badge = document.getElementById('entry-next-seq');
+        if (!badge) return;
+        const dateInput = document.getElementById('entry-date');
+        badge.textContent = `#${previewSeqForDate(ledgerState.records, dateInput ? dateInput.value : '')}`;
       }
 
       function updateEntrySteps() {
@@ -2441,11 +2449,11 @@
       }
 
       function nextSequenceNumber(records) {
-        let maxSeq = 48;
+        let maxSeq = 0;
         for (const r of records) {
           if (typeof r.seq === 'number' && r.seq > maxSeq) maxSeq = r.seq;
         }
-        return maxSeq + 1;
+        return Math.max(records.length, maxSeq) + 1;
       }
 
       /* Hydrate Static Offline Brand Logo & Avatars */
@@ -2671,7 +2679,6 @@
       let storageModeText = '已永久保存';
       let lastSavedHighlightId = null;
 
-      let currentPeriod = 'all';
       let filterPayer = '';
       let filterCategory = '';
       let filterSearch = '';
@@ -2763,7 +2770,9 @@
             if (new Date(r.updatedAt || 0).getTime() >= new Date(prev.updatedAt || 0).getTime()) map.set(r.id, r);
           }
         }
-        return Array.from(map.values()).sort((a, b) => a.seq - b.seq);
+        const merged = Array.from(map.values());
+        resequence(merged);
+        return merged;
       }
 
       async function initializeState() {
@@ -2808,8 +2817,8 @@
       /* Metrics */
       function computeMetrics() {
         let totalC = 0, zC = 0, lC = 0;
-        let bTotal = 0, bZ = 0, bL = 0, pTotal = 0, pZ = 0, pL = 0;
-        let baseCount = 0, postCount = 0, imageCount = 0;
+        let zCount = 0, lCount = 0, imageCount = 0;
+        let firstDate = '', lastDate = '';
         const catTotals = {};
         for (const c of CATEGORIES) catTotals[c] = 0;
 
@@ -2818,18 +2827,21 @@
           totalC += amt; lC += l; zC += z;
           catTotals[r.category] = (catTotals[r.category] || 0) + amt;
           imageCount += (r.images ? r.images.length : 0);
-          if (r.isBaseline) { bTotal += amt; bL += l; bZ += z; baseCount++; }
-          else { pTotal += amt; pL += l; pZ += z; postCount++; }
+          if (r.payer === '张' || r.payer === '联合出资') zCount++;
+          if (r.payer === '李' || r.payer === '联合出资') lCount++;
+          if (r.date) {
+            if (!firstDate || r.date < firstDate) firstDate = r.date;
+            if (!lastDate || r.date > lastDate) lastDate = r.date;
+          }
         }
-        return { totalC, zC, lC, bTotal, bZ, bL, pTotal, pZ, pL, baseCount, postCount, imageCount, totalCount: ledgerState.records.length, catTotals };
+        return { totalC, zC, lC, zCount, lCount, firstDate, lastDate, imageCount, totalCount: ledgerState.records.length, catTotals };
       }
 
       function renderKPIs(m, animateDigits) {
         document.getElementById('persistence-status').textContent = storageModeText;
-        document.getElementById('rail-post-badge').textContent = m.postCount;
-        document.getElementById('header-count-chip').textContent = `共 ${m.totalCount} 笔 · 新增 ${m.postCount}`;
+        document.getElementById('header-count-chip').textContent = `共 ${m.totalCount} 笔`;
         document.getElementById('header-subtitle').textContent =
-          `爱车畅自助洗车 · 截至 2026-10-08 已核定（${m.baseCount} 笔），最近更新 ${formatDisplayTimestamp(ledgerState.updatedAt)}`;
+          `爱车畅自助洗车 · 按日期先后自动排序 · 最近更新 ${formatDisplayTimestamp(ledgerState.updatedAt)}`;
 
         /* Silky iPhone-alarm-wheel rolling digits */
         updateOdometer('kpi-total-amount', m.totalC, animateDigits, 'card-total');
@@ -2837,19 +2849,19 @@
         updateOdometer('kpi-li-amount', m.lC, animateDigits, 'card-li');
 
         document.getElementById('kpi-total-count').textContent = `${m.totalCount} 笔`;
-        document.getElementById('kpi-base-total').textContent = formatRMB(m.bTotal);
-        document.getElementById('kpi-post-total-pill').textContent = `新增 +${formatRMB(m.pTotal)}`;
+        document.getElementById('kpi-date-range').textContent =
+          m.firstDate && m.lastDate ? `${m.firstDate} ~ ${m.lastDate}` : '实时累计';
 
         const zPct = m.totalC > 0 ? (m.zC / m.totalC) * 100 : 0;
         const lPct = m.totalC > 0 ? (m.lC / m.totalC) * 100 : 0;
 
         document.getElementById('kpi-zhang-pct').textContent = `${zPct.toFixed(1)}%`;
-        document.getElementById('kpi-base-zhang').textContent = formatRMB(m.bZ);
-        document.getElementById('kpi-post-zhang-pill').textContent = `+${formatRMB(m.pZ)}`;
+        document.getElementById('kpi-zhang-count').textContent = `累计出资 ${m.zCount} 笔`;
+        document.getElementById('kpi-zhang-share-foot').textContent = `占总投资 ${zPct.toFixed(1)}%`;
 
         document.getElementById('kpi-li-pct').textContent = `${lPct.toFixed(1)}%`;
-        document.getElementById('kpi-base-li').textContent = formatRMB(m.bL);
-        document.getElementById('kpi-post-li-pill').textContent = `+${formatRMB(m.pL)}`;
+        document.getElementById('kpi-li-count').textContent = `累计出资 ${m.lCount} 笔`;
+        document.getElementById('kpi-li-share-foot').textContent = `占总投资 ${lPct.toFixed(1)}%`;
 
         /* Animated 3-Color Mini Donut (r=36 => C=2*PI*36≈226.19) */
         const C = 2 * Math.PI * 36;
@@ -2869,7 +2881,7 @@
         else if (diff < 0) diffEl.innerHTML = `李多投 <strong>${formatRMB(Math.abs(diff))}</strong>`;
         else diffEl.innerHTML = `双方持平 <strong>¥0.00</strong>`;
 
-        document.getElementById('entry-next-seq').textContent = `#${nextSequenceNumber(ledgerState.records)}`;
+        updateEntrySeqBadge();
       }
 
       function renderCatFilterPills(m) {
@@ -2890,20 +2902,17 @@
 
       function getFilteredRecords() {
         const q = filterSearch.trim().toLowerCase();
-        const filtered = ledgerState.records.filter((r) => {
-          if (currentPeriod === 'post' && r.isBaseline) return false;
-          if (currentPeriod === 'baseline' && !r.isBaseline) return false;
-          if (filterPayer && r.payer !== filterPayer) return false;
-          if (filterCategory && r.category !== filterCategory) return false;
-          if (q) {
-            const hay = `#${r.seq} ${r.date} ${r.payer} ${r.category} ${r.item} ${r.note} ${r.amount}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-        const postRows = filtered.filter((r) => !r.isBaseline).sort((a, b) => a.seq - b.seq);
-        const baseRows = filtered.filter((r) => r.isBaseline).sort((a, b) => a.seq - b.seq);
-        return { postRows, baseRows, combined: [...postRows, ...baseRows] };
+        return ledgerState.records
+          .filter((r) => {
+            if (filterPayer && r.payer !== filterPayer) return false;
+            if (filterCategory && r.category !== filterCategory) return false;
+            if (q) {
+              const hay = `#${r.seq} ${r.date} ${r.payer} ${r.category} ${r.item} ${r.note} ${r.amount}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => a.seq - b.seq);
       }
 
       function renderPayerHtml(payer) {
@@ -2923,32 +2932,32 @@
 
       function renderStatusHtml(r) {
         if (r.isBaseline) {
-          return `<span class="status-verified" title="2026-10-08及之前已核定，不可误改"><span class="status-dot"></span>已核定</span>`;
+          return `<span class="status-verified" title="初始已核定账目"><span class="status-dot"></span>已核定</span>`;
         }
         return `<button type="button" class="row-btn" data-edit="${escapeHtml(r.id)}">编辑</button><button type="button" class="row-btn row-btn-del" data-delete="${escapeHtml(r.id)}">删除</button>`;
       }
 
       function renderLedger() {
-        const { postRows, baseRows, combined } = getFilteredRecords();
-        const subtotal = combined.reduce((s, r) => s + toCents(r.amount), 0);
-        document.getElementById('filter-summary').textContent = `显示 ${combined.length} 笔`;
+        const rows = getFilteredRecords();
+        const subtotal = rows.reduce((s, r) => s + toCents(r.amount), 0);
+        document.getElementById('filter-summary').textContent =
+          rows.length === ledgerState.records.length
+            ? `显示全部 ${rows.length} 笔`
+            : `筛选显示 ${rows.length} / ${ledgerState.records.length} 笔`;
         document.getElementById('filter-subtotal').textContent = formatRMB(subtotal);
 
         const list = document.getElementById('ledger-list');
-        if (combined.length === 0) {
-          const msg = currentPeriod === 'post' && !filterCategory && !filterPayer && !filterSearch.trim()
-            ? '2026-10-08 后暂无新增账目，点击上方「+ 记一笔」添加'
-            : '没有匹配的账目记录';
-          list.innerHTML = `<div class="empty-state">${msg}</div>`;
+        if (rows.length === 0) {
+          list.innerHTML = '<div class="empty-state">没有匹配的账目记录</div>';
           return;
         }
 
         const buildRow = (r) => {
-          const cls = ['ledger-row', r.isBaseline ? '' : 'is-post', r.id === lastSavedHighlightId ? 'is-just-saved' : ''].filter(Boolean).join(' ');
+          const cls = ['ledger-row', r.id === lastSavedHighlightId ? 'is-just-saved' : ''].filter(Boolean).join(' ');
           const splitSub = r.payer === '联合出资' ? `<span class="split-sub">李${formatRMB(toCents(r.liAmount))} / 张${formatRMB(toCents(r.zhangAmount))}</span>` : '';
           return `
             <article class="${cls}">
-              <div class="c-seq tabular">${String(r.seq).padStart(2, '0')}</div>
+              <div class="c-seq tabular">${r.seq}</div>
               <div class="c-payer">${renderPayerHtml(r.payer)}</div>
               <div class="c-detail">
                 <div class="detail-main">${escapeHtml(r.item)}</div>
@@ -2965,16 +2974,7 @@
           `;
         };
 
-        let html = '';
-        if (postRows.length > 0 && baseRows.length > 0) {
-          html += `<div class="divider-strip">10.08 后新增 · ${postRows.length} 笔</div>`;
-          html += postRows.map(buildRow).join('');
-          html += `<div class="divider-strip">已核定 · ${baseRows.length} 笔（¥157,026.92）</div>`;
-          html += baseRows.map(buildRow).join('');
-        } else {
-          html = combined.map(buildRow).join('');
-        }
-        list.innerHTML = html;
+        list.innerHTML = rows.map(buildRow).join('');
 
         list.querySelectorAll('[data-open-lb]').forEach((el) => el.addEventListener('click', () => openLightbox(el.dataset.openLb, 0)));
         list.querySelectorAll('[data-quick-attach]').forEach((el) => el.addEventListener('click', () => {
@@ -2991,7 +2991,7 @@
         renderKPIs(m, animateDigits);
         renderCatFilterPills(m);
         renderLedger();
-        document.getElementById('sync-storage-info').textContent = `${storageModeText} · 共 ${m.totalCount} 笔（已核定 ${m.baseCount} + 新增 ${m.postCount} · 凭证 ${m.imageCount} 张）`;
+        document.getElementById('sync-storage-info').textContent = `${storageModeText} · 共 ${m.totalCount} 笔账目 · 凭证 ${m.imageCount} 张`;
       }
 
       /* Form Helpers */
@@ -3058,6 +3058,7 @@
         setFormError('entry-error', '');
         refreshEntryTray();
         updateEntrySteps();
+        updateEntrySeqBadge();
       }
 
       function toggleEntryDrawer(forceOpen) {
@@ -3184,17 +3185,17 @@
         const esc = (v) => { const s = String(v ?? ''); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
         const lines = [
           ['爱车畅自助洗车·财务收支台账', formatDisplayTimestamp(new Date().toISOString())],
-          ['项目', '金额(元)', '占比', '已核定基数(元)', '10.08后新增(元)'],
-          ['总投资', fromCents(m.totalC).toFixed(2), '100.0%', fromCents(m.bTotal).toFixed(2), fromCents(m.pTotal).toFixed(2)],
-          ['张', fromCents(m.zC).toFixed(2), formatPct(m.zC, m.totalC), fromCents(m.bZ).toFixed(2), fromCents(m.pZ).toFixed(2)],
-          ['李', fromCents(m.lC).toFixed(2), formatPct(m.lC, m.totalC), fromCents(m.bL).toFixed(2), fromCents(m.pL).toFixed(2)],
+          ['项目', '金额(元)', '占比', '笔数'],
+          ['总投资', fromCents(m.totalC).toFixed(2), '100.0%', m.totalCount],
+          ['张', fromCents(m.zC).toFixed(2), formatPct(m.zC, m.totalC), m.zCount],
+          ['李', fromCents(m.lC).toFixed(2), formatPct(m.lC, m.totalC), m.lCount],
           [],
           ['支出分类', '金额(元)', '占比'],
           ...CATEGORIES.map((c) => [c, fromCents(m.catTotals[c] || 0).toFixed(2), formatPct(m.catTotals[c] || 0, m.totalC)]),
           [],
-          ['序号', '日期', '状态', '出资人', '支出类别', '费用说明', '金额(元)', '李(元)', '张(元)', '备注', '凭证数'],
+          ['序号', '日期', '出资人', '支出类别', '费用说明', '金额(元)', '李(元)', '张(元)', '备注', '凭证数'],
           ...ledgerState.records.slice().sort((a, b) => a.seq - b.seq).map((r) => [
-            r.seq, r.date, r.isBaseline ? '已核定' : '新增', r.payer, r.category, r.item, r.amount.toFixed(2), r.liAmount.toFixed(2), r.zhangAmount.toFixed(2), r.note, r.images ? r.images.length : 0
+            r.seq, r.date, r.payer, r.category, r.item, r.amount.toFixed(2), r.liAmount.toFixed(2), r.zhangAmount.toFixed(2), r.note, r.images ? r.images.length : 0
           ])
         ];
         downloadBlob(new Blob(['\uFEFF' + lines.map((row) => row.map(esc).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), `爱车畅账目明细_${getLocalToday().replace(/-/g, '')}.csv`);
@@ -3214,19 +3215,18 @@
         }, 2400);
       }
 
-      function setNavPeriod(p) {
-        currentPeriod = p;
-        document.getElementById('nav-all').classList.toggle('is-active', p === 'all');
-        document.getElementById('nav-post').classList.toggle('is-active', p === 'post');
-        document.getElementById('nav-base').classList.toggle('is-active', p === 'baseline');
-        document.getElementById('ledger-scroll-pane').scrollTo({ top: 0, behavior: 'smooth' });
-        renderLedger();
-      }
-
       function bindEvents() {
-        document.getElementById('nav-all').addEventListener('click', () => setNavPeriod('all'));
-        document.getElementById('nav-post').addEventListener('click', () => setNavPeriod('post'));
-        document.getElementById('nav-base').addEventListener('click', () => setNavPeriod('baseline'));
+        document.getElementById('nav-all').addEventListener('click', () => {
+          filterCategory = '';
+          filterPayer = '';
+          filterSearch = '';
+          document.getElementById('filter-payer').value = '';
+          document.getElementById('filter-search').value = '';
+          toggleEntryDrawer(false);
+          document.getElementById('nav-all').classList.add('is-active');
+          renderAll(false);
+          document.getElementById('ledger-scroll-pane').scrollTo({ top: 0, behavior: 'smooth' });
+        });
         document.getElementById('nav-entry').addEventListener('click', () => toggleEntryDrawer());
         document.getElementById('btn-toggle-entry').addEventListener('click', () => toggleEntryDrawer());
         document.getElementById('btn-close-entry').addEventListener('click', () => toggleEntryDrawer(false));
@@ -3249,6 +3249,7 @@
         syncSplit('entry-li-amt', 'entry-zhang-amt', 'entry-amount');
         syncSplit('edit-li-amt', 'edit-zhang-amt', 'edit-amount');
         ['entry-amount', 'entry-li-amt', 'entry-zhang-amt'].forEach((id) => document.getElementById(id).addEventListener('input', updateEntrySteps));
+        ['input', 'change'].forEach((ev) => document.getElementById('entry-date').addEventListener(ev, updateEntrySeqBadge));
         document.querySelectorAll('#entry-form .seg-switch .seg-btn').forEach((btn) => btn.addEventListener('click', updateEntrySteps));
         document.querySelectorAll('#entry-presets .preset-chip').forEach((btn) => btn.addEventListener('click', () => {
           const [name, val] = btn.dataset.preset.split('|');
@@ -3377,8 +3378,10 @@
           });
           lastSavedHighlightId = id;
           document.getElementById('edit-modal').classList.remove('is-open');
-          await saveState(true); // triggers silky rolling wheel animation!
-          showToast('修改已保存');
+          await saveState(true);
+          const updated = ledgerState.records.find((r) => r.id === id);
+          setTimeout(() => { const el = document.querySelector('#ledger-list .is-just-saved'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+          showToast(`修改已保存${updated ? `（#${updated.seq}）` : ''}`);
         });
 
         document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
