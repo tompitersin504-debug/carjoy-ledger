@@ -776,6 +776,29 @@
     }
 
     /* Collapsible Inline "记一笔" Drawer (stays inside top-locked-zone so KPI wheels are visible above!) */
+
+    .step-gate:not(.is-shown) { display: none !important; }
+    .step-gate.is-shown { animation: drawerIn 0.22s var(--ease-wheel); }
+    .preset-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .preset-label { font-size: 11.5px; font-weight: 700; color: var(--ink-sub); margin-right: 2px; }
+    .preset-chip {
+      border: 1px solid var(--line); background: var(--sand); color: var(--ink);
+      border-radius: var(--r-pill); padding: 6px 13px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: transform .15s, background .15s;
+    }
+    .preset-chip:hover { background: #E9E6D6; transform: translateY(-1px); }
+    .preset-chip:active { transform: scale(.96); }
+    .drop-overlay {
+      position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center;
+      background: rgba(44,44,44,.55); backdrop-filter: blur(3px); pointer-events: none;
+    }
+    .drop-overlay.is-on { display: flex; }
+    .drop-overlay > div {
+      background: #fff; border: 2px dashed #2C2C2C; border-radius: 22px; padding: 34px 54px;
+      font-size: 18px; font-weight: 700; color: #2C2C2C; text-align: center;
+    }
+    .drop-overlay small { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 500; color: #7a766b; }
+
     .entry-drawer {
       display: none;
       background: var(--card);
@@ -2055,6 +2078,7 @@
         </div>
 
         <!-- Inline Collapsible "记一笔" Drawer (Directly under locked KPI cards!) -->
+        <div class="drop-overlay" id="drop-overlay"><div>松开鼠标，添加凭证截图<small id="drop-overlay-sub">图片将加入当前「记一笔」</small></div></div>
         <div class="entry-drawer" id="entry-drawer" aria-label="新增记账表单">
           <div class="drawer-head">
             <div class="drawer-title">记一笔 <span class="seq-chip tabular" id="entry-next-seq">#49</span></div>
@@ -2064,11 +2088,11 @@
           <form id="entry-form" class="entry-form" novalidate>
             <div class="entry-row-1">
               <div class="seg-switch" role="radiogroup" aria-label="选择出资人">
-                <button type="button" class="seg-btn is-active" data-payer="李" aria-checked="true">
-                  <img data-avatar="li" alt="" />李
-                </button>
-                <button type="button" class="seg-btn" data-payer="张" aria-checked="false">
+                <button type="button" class="seg-btn is-active" data-payer="张" aria-checked="true">
                   <img data-avatar="zhang" alt="" />张
+                </button>
+                <button type="button" class="seg-btn" data-payer="李" aria-checked="false">
+                  <img data-avatar="li" alt="" />李
                 </button>
                 <button type="button" class="seg-btn" data-payer="联合出资" aria-checked="false">
                   <span class="dual-mini"><img data-avatar="li" alt="" /><img data-avatar="zhang" alt="" /></span>联合出资
@@ -2090,9 +2114,16 @@
               </label>
             </div>
 
-            <div class="cat-chips" id="entry-cat-chips" role="radiogroup" aria-label="支出类别"></div>
+            <div class="preset-row" id="entry-presets" aria-label="常用固定支出">
+              <span class="preset-label">常用</span>
+              <button type="button" class="preset-chip" data-preset="电费|1000">电费 ¥1,000</button>
+              <button type="button" class="preset-chip" data-preset="水费|1000">水费 ¥1,000</button>
+              <button type="button" class="preset-chip" data-preset="洗车液|200">洗车液 ¥200</button>
+            </div>
 
-            <div class="entry-row-3">
+            <div class="step-gate cat-chips" id="entry-cat-chips" role="radiogroup" aria-label="支出类别"></div>
+
+            <div class="entry-row-3 step-gate" id="entry-step-detail">
               <input id="entry-item" type="text" class="flat-input" placeholder="费用说明，如：水费、电费、洗车液…" maxlength="200" aria-label="费用说明" />
               <input id="entry-note" type="text" class="flat-input" placeholder="备注（选填）" maxlength="160" aria-label="备注" />
               <label class="upload-label" id="entry-dropzone" for="entry-files" title="点击、拖拽或 Ctrl+V 粘贴截图">
@@ -2395,6 +2426,20 @@
         return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
       }
 
+      function resequence(records) {
+        const post = records.filter((r) => !r.isBaseline);
+        post.sort((a, b) => (a.date !== b.date ? a.date.localeCompare(b.date) : ((a.seq || 0) - (b.seq || 0))));
+        let n = 48;
+        for (const r of post) r.seq = ++n;
+      }
+
+      function updateEntrySteps() {
+        const amt = toCents(document.getElementById('entry-amount').value);
+        const showCat = amt > 0;
+        document.getElementById('entry-cat-chips').classList.toggle('is-shown', showCat);
+        document.getElementById('entry-step-detail').classList.toggle('is-shown', showCat && !!entryCategory);
+      }
+
       function nextSequenceNumber(records) {
         let maxSeq = 48;
         for (const r of records) {
@@ -2631,8 +2676,8 @@
       let filterCategory = '';
       let filterSearch = '';
 
-      let entryPayer = '李';
-      let entryCategory = '水电耗材';
+      let entryPayer = '张';
+      let entryCategory = null;
       let entryImages = [];
 
       let editPayer = '李';
@@ -2687,7 +2732,7 @@
       }
 
       async function ingestImageFiles(fileList, targetArray, onDone) {
-        const files = Array.from(fileList || []).filter((f) => f && f.type && f.type.startsWith('image/'));
+        const files = Array.from(fileList || []).filter((f) => f && ((f.type && f.type.startsWith('image/')) || /\.(png|jpe?g|gif|webp|bmp|heic)$/i.test(f.name || '')));
         if (!files.length) { showToast('请选择图片文件'); return; }
         let added = 0;
         for (const f of files) {
@@ -2699,6 +2744,7 @@
 
       /* Persistence */
       async function saveState(animateDigits = false) {
+        resequence(ledgerState.records);
         ledgerState.updatedAt = new Date().toISOString();
         const okIdb = await idbSet(STATE_KEY, ledgerState);
         const okLs = writeLocalMirror(ledgerState);
@@ -2739,6 +2785,7 @@
           records: chosen.records.map((r, i) => normalizeRecord(r, i + 1))
         };
 
+        resequence(ledgerState.records);
         await idbSet(STATE_KEY, ledgerState);
         writeLocalMirror(ledgerState);
 
@@ -2854,7 +2901,7 @@
           }
           return true;
         });
-        const postRows = filtered.filter((r) => !r.isBaseline).sort((a, b) => (b.date !== a.date ? b.date.localeCompare(a.date) : b.seq - a.seq));
+        const postRows = filtered.filter((r) => !r.isBaseline).sort((a, b) => a.seq - b.seq);
         const baseRows = filtered.filter((r) => r.isBaseline).sort((a, b) => a.seq - b.seq);
         return { postRows, baseRows, combined: [...postRows, ...baseRows] };
       }
@@ -2939,6 +2986,7 @@
       }
 
       function renderAll(animateDigits = false) {
+        resequence(ledgerState.records);
         const m = computeMetrics();
         renderKPIs(m, animateDigits);
         renderCatFilterPills(m);
@@ -2995,11 +3043,11 @@
       }
 
       function resetEntryForm() {
-        entryPayer = '李';
-        entryCategory = '水电耗材';
+        entryPayer = '张';
+        entryCategory = null;
         entryImages = [];
         setSegSwitch('#entry-form .seg-switch', entryPayer, 'entry-split-row');
-        renderCategoryChips('entry-cat-chips', entryCategory, (c) => { entryCategory = c; });
+        renderCategoryChips('entry-cat-chips', entryCategory, (c) => { entryCategory = c; updateEntrySteps(); });
         document.getElementById('entry-date').value = getLocalToday();
         document.getElementById('entry-amount').value = '';
         document.getElementById('entry-li-amt').value = '';
@@ -3009,6 +3057,7 @@
         document.getElementById('entry-files').value = '';
         setFormError('entry-error', '');
         refreshEntryTray();
+        updateEntrySteps();
       }
 
       function toggleEntryDrawer(forceOpen) {
@@ -3199,6 +3248,46 @@
         };
         syncSplit('entry-li-amt', 'entry-zhang-amt', 'entry-amount');
         syncSplit('edit-li-amt', 'edit-zhang-amt', 'edit-amount');
+        ['entry-amount', 'entry-li-amt', 'entry-zhang-amt'].forEach((id) => document.getElementById(id).addEventListener('input', updateEntrySteps));
+        document.querySelectorAll('#entry-form .seg-switch .seg-btn').forEach((btn) => btn.addEventListener('click', updateEntrySteps));
+        document.querySelectorAll('#entry-presets .preset-chip').forEach((btn) => btn.addEventListener('click', () => {
+          const [name, val] = btn.dataset.preset.split('|');
+          entryCategory = '水电耗材';
+          renderCategoryChips('entry-cat-chips', entryCategory, (c) => { entryCategory = c; updateEntrySteps(); });
+          if (entryPayer === '联合出资') {
+            const half = (Number(val) / 2).toFixed(2);
+            document.getElementById('entry-li-amt').value = half;
+            document.getElementById('entry-zhang-amt').value = half;
+          }
+          document.getElementById('entry-amount').value = Number(val).toFixed(2);
+          document.getElementById('entry-item').value = name;
+          updateEntrySteps();
+        }));
+
+        /* Global drag & drop of screenshots (e.g. dragged from WeChat desktop) */
+        const overlay = document.getElementById('drop-overlay');
+        let dragDepth = 0;
+        const hasFiles = (e) => e.dataTransfer && Array.from(e.dataTransfer.types || []).some((t) => t === 'Files' || t === 'text/uri-list' || t === 'text/html');
+        window.addEventListener('dragenter', (e) => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth++; overlay.classList.add('is-on'); });
+        window.addEventListener('dragover', (e) => { if (!hasFiles(e)) return; e.preventDefault(); });
+        window.addEventListener('dragleave', (e) => { if (!hasFiles(e)) return; dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) overlay.classList.remove('is-on'); });
+        window.addEventListener('drop', async (e) => {
+          if (!hasFiles(e)) return;
+          e.preventDefault(); dragDepth = 0; overlay.classList.remove('is-on');
+          let files = Array.from(e.dataTransfer.files || []);
+          if (!files.length) {
+            const html = e.dataTransfer.getData('text/html') || '';
+            const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+            const url = m ? m[1] : (e.dataTransfer.getData('text/uri-list') || '').split('\n')[0];
+            if (url) {
+              try { const resp = await fetch(url); const blob = await resp.blob(); files = [new File([blob], 'dropped.' + ((blob.type || 'image/png').split('/')[1] || 'png'), { type: blob.type || 'image/png' })]; }
+              catch (err) { showToast('这张图无法直接拖入，请先保存为文件，或用 Ctrl+V 粘贴'); return; }
+            }
+          }
+          if (!files.length) return;
+          if (document.getElementById('edit-modal').classList.contains('is-open')) ingestImageFiles(files, editImages, refreshEditTray);
+          else { toggleEntryDrawer(true); ingestImageFiles(files, entryImages, refreshEntryTray); }
+        });
 
         document.getElementById('entry-files').addEventListener('change', (e) => { ingestImageFiles(e.target.files, entryImages, refreshEntryTray); e.target.value = ''; });
         document.getElementById('edit-files').addEventListener('change', (e) => { ingestImageFiles(e.target.files, editImages, refreshEditTray); e.target.value = ''; });
@@ -3209,8 +3298,6 @@
           dz.addEventListener('dragleave', () => dz.classList.remove('is-dragover'));
           dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('is-dragover'); ingestImageFiles(e.dataTransfer.files, arr, cb); });
         };
-        wireDrop('entry-dropzone', entryImages, refreshEntryTray);
-        wireDrop('edit-dropzone', editImages, refreshEditTray);
 
         window.addEventListener('paste', (e) => {
           const files = (e.clipboardData ? Array.from(e.clipboardData.items) : [])
@@ -3250,6 +3337,7 @@
           if (!itemVal) { setFormError('entry-error', '请填写费用说明'); document.getElementById('entry-item').focus(); return; }
           const m = parseMoney(entryPayer, 'entry-amount', 'entry-li-amt', 'entry-zhang-amt');
           if (m.error) { setFormError('entry-error', m.error); return; }
+          if (!entryCategory) { setFormError('entry-error', '请选择支出类别'); return; }
 
           const rec = normalizeRecord({
             id: generateId('rec'),
@@ -3263,8 +3351,8 @@
           ledgerState.records.push(rec);
           lastSavedHighlightId = rec.id;
           resetEntryForm();
-          await saveState(true); // triggers silky rolling wheel animation!
-          document.getElementById('ledger-scroll-pane').scrollTo({ top: 0, behavior: 'smooth' });
+          await saveState(true);
+          setTimeout(() => { const el = document.querySelector('#ledger-list .is-just-saved'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
           showToast(`已入账 #${rec.seq}（${rec.payer} ${formatRMB(m.amtC)}）`);
         });
 
